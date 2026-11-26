@@ -56,3 +56,4 @@ export const AuthProvider = ({ children }) => {
 
 // Custom hook: const { user, logout } = useAuth();
 export const useAuth = () => useContext(AuthContext);
+
