@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ---------- Color palette (from the TaskFlow design) ---------- */
+@theme {
+  --font-sans: "Bricolage Grotesque", system-ui, "Segoe UI", sans-serif;
+
+  --color-ink: #12292c;        /* main text */
+  --color-sidebar: #10272b;    /* dark teal */
+  --color-cream: #faf6ef;      /* page background */
+  --color-line: #e6dfd2;       /* borders */
+  --color-subtle: #6b6f6a;     /* muted text */
+
+  --color-brand: #c8481f;      /* orange-red accent */
+  --color-brand-dark: #a63a16;
+
+  --color-total: #8a8a78;      /* stat card accents */
+  --color-pending: #d9a516;
+  --color-progress: #2a8a96;
+  --color-done: #5b8f2e;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  a {
+    @apply text-brand hover:underline;
+  }
+  label {
+    @apply mt-3 mb-1.5 block text-sm font-semibold;
+  }
+  input,
+  select,
+  textarea {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm
+           focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
+  }
+  textarea {
+    @apply min-h-[100px] resize-y;
+  }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  .card {
+    @apply mb-4 rounded-xl border border-line bg-white p-6 shadow-sm;
+  }
+  .auth-card {
+    @apply mx-auto mt-16 max-w-md;
+  }
+  .center-text {
+    @apply mt-10 text-center;
+  }
+  .muted {
+    @apply text-sm text-subtle;
+  }
+  .page-title {
+    @apply text-2xl font-bold;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-light {
+    @apply border border-line bg-white text-ink hover:bg-cream;
+  }
+  .btn-ghost {
+    @apply border border-white/30 bg-transparent text-white hover:bg-white/10;
+  }
+  .btn-block {
+    @apply mt-5 w-full;
+  }
+  .link-edit {
+    @apply cursor-pointer text-sm font-semibold text-brand hover:underline;
+  }
+  .link-delete {
+    @apply cursor-pointer text-sm font-semibold text-red-600 hover:underline;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply my-3 rounded-lg px-3.5 py-2.5 text-sm;
+  }
+  .alert-error {
+    @apply bg-red-100 text-red-800;
+  }
+  .alert-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize;
+  }
+  .role-user { @apply bg-teal-100 text-teal-800; }
+  .role-admin { @apply bg-brand/15 text-brand-dark; }
+
+  .status-open { @apply bg-[#fbeab4] text-[#8a6100]; }
+  .status-in_progress { @apply bg-[#cdeaee] text-[#1c6b75]; }
+  .status-resolved { @apply bg-[#dcebc8] text-[#3c6b1a]; }
+  .status-closed { @apply bg-[#e8e4da] text-[#5b5a52]; }
+
+  .priority-low { @apply bg-[#e8e4da] text-[#5b5a52]; }
+  .priority-medium { @apply bg-[#fbeab4] text-[#8a6100]; }
+  .priority-high { @apply bg-[#fde2e2] text-[#b42318]; }
+  .priority-urgent { @apply bg-[#b42318] text-white; }
+
+  /* Stat cards: colored top border + colored number (used in Step 9) */
+  .stats-grid { @apply mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4; }
+  .stat-box { @apply rounded-xl border border-line border-t-4 bg-white p-4 shadow-sm; }
+  .stat-box p { @apply text-sm text-subtle; }
+  .stat-box h3 { @apply mt-1 text-3xl font-bold; }
+  .stat-total { @apply border-t-total; }
+  .stat-pending { @apply border-t-pending; }
+  .stat-pending h3 { @apply text-pending; }
+  .stat-progress { @apply border-t-progress; }
+  .stat-progress h3 { @apply text-progress; }
+  .stat-done { @apply border-t-done; }
+  .stat-done h3 { @apply text-done; }
+
+  /* Ticket list, toolbar, comments (used in Step 9) */
+  .toolbar { @apply mb-4 flex flex-wrap gap-3; }
+  .toolbar input,
+  .toolbar select { @apply w-auto min-w-[140px] flex-1; }
+
+  .ticket-row {
+    @apply flex items-center justify-between gap-3 border-b border-line py-3.5 last:border-b-0;
+  }
+  .ticket-meta { @apply flex flex-wrap items-center gap-2; }
+
+  .comment { @apply mb-2.5 rounded-lg bg-cream p-3; }
+  .comment-admin { @apply border-l-4 border-brand bg-brand/5; }
+  .comment-head { @apply mb-1 flex justify-between text-sm; }
+
+  .pagination { @apply mt-4 flex items-center justify-center gap-3; }
+  .row { @apply flex flex-wrap items-center gap-3; }
+}
+
+/* ---------- Dropdown menus (all <select> elements) ---------- */
+
+/* Fallback for browsers without custom select support: dark menu, white text */
+option {
+  background-color: #10272b;
+  color: #ffffff;
+}
+
+/* Modern Chrome / Edge: fully styled dropdown like the TaskFlow design */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  /* The closed select box */
+  select {
+    cursor: pointer;
+  }
+  select:open {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 2px rgb(200 72 31 / 0.2);
+  }
+  select::picker-icon {
+    color: var(--color-subtle);
+    transition: rotate 0.2s;
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  /* The open menu */
+  ::picker(select) {
+    background: var(--color-sidebar);
+    border: none;
+    border-radius: 12px;
+    padding: 6px;
+    margin-top: 4px;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.25);
+  }
+
+  /* Each option */
+  select option {
+    display: flex;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.85);
+    background: transparent;
+    cursor: pointer;
+  }
+  select option:hover,
+  select option:focus {
+    background: rgb(255 255 255 / 0.1);
+  }
+  select option:checked {
+    background: var(--color-brand);
+    color: #ffffff;
+  }
+
+  /* Checkmark on the right of the selected option */
+  select option::checkmark {
+    content: "✓";
+    order: 1;
+    margin-left: auto;
+    padding-left: 12px;
+  }
+}
