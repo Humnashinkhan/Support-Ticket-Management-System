@@ -48,3 +48,4 @@ app.use(notFound);                                              // (3) these two
 app.use(errorHandler);
 
 module.exports = app;
+
