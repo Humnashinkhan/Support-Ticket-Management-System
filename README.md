@@ -2,8 +2,8 @@
 
 A full stack helpdesk app. **Users** raise support tickets, and **admins** manage and resolve them. Every important action (like creating a ticket or changing its status) fires an **event**, and the system saves an **activity log** and sends **notifications**.
 
-- **Live app:** `ADD_YOUR_FRONTEND_LINK_HERE`
-- **Live API:** `ADD_YOUR_BACKEND_LINK_HERE/api/health`
+- **Live app:** https://support-ticket-management-system-one.vercel.app/login
+- **Live API:** https://helpdesk-api-1yp3.onrender.com/api/health
 
 ---
 
